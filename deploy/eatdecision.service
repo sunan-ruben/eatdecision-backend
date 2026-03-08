@@ -1,0 +1,15 @@
+[Unit]
+Description=EatDecision Backend Service
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=eatdecision
+ExecStart=/usr/bin/java -jar /opt/eatdecision/eatdecision-backend.jar --spring.profiles.active=prod
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
